@@ -21,7 +21,7 @@
             perspective: 1000px;
         }
 
-        /* --- ЭТАП 1: ЦВЕТНОЙ КОНВЕРТ --- */
+        /* --- ЭТАП 1: КОНВЕРТ --- */
         #stage-envelope {
             position: absolute;
             z-index: 50;
@@ -43,11 +43,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: visible; /* ВАЖНО: чтобы крышка не обрезалась */
-            perspective: 1000px; /* Для 3D вращения крышки */
+            overflow: visible;
+            perspective: 1000px;
         }
 
-        /* Крышка конверта (сделана через border для идеального вращения) */
         .envelope-flap {
             position: absolute;
             top: 0; left: 0;
@@ -55,14 +54,12 @@
             transform-origin: top;
             transition: transform 0.8s ease;
             z-index: 3;
-            /* Создаем треугольник через borders */
             border-top: 100px solid #ff9a9e; 
             border-left: 150px solid transparent;
             border-right: 150px solid transparent;
             border-radius: 10px 10px 0 0;
         }
 
-        /* Внутренняя часть конверта (карман) */
         .envelope-pocket {
             position: absolute;
             bottom: 0; left: 0;
@@ -191,30 +188,24 @@
             transition: transform 0.5s ease;
         }
 
-        .photo-full:hover {
-            transform: scale(1.02);
-            z-index: 2;
-            box-shadow: 0 0 30px rgba(255,255,255,0.3);
-        }
-
-        /* Кнопка "Продолжить" */
+        /* Кнопка "Продолжить" - ТЕПЕРЬ ПО ЦЕНТРУ ЭКРАНА */
         #continue-btn {
-            position: absolute;
-            bottom: 40px;
+            position: fixed;
+            top: 50%;
             left: 50%;
-            transform: translateX(-50%) translateY(20px);
+            transform: translate(-50%, -50%) scale(0); /* Центрирование */
             padding: 15px 50px;
             background: #ff007f; 
             color: #fff;
             font-size: 20px;
             font-weight: 900;
-            border: 2px solid #fff;
-            border-radius: 30px;
+            border: 3px solid #fff;
+            border-radius: 50px;
             cursor: pointer;
-            z-index: 20;
+            z-index: 100; /* Поверх всего */
             opacity: 0;
             pointer-events: none;
-            box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.8);
             transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -223,12 +214,12 @@
         #continue-btn.show {
             opacity: 1;
             pointer-events: all;
-            transform: translateX(-50%) translateY(0);
+            transform: translate(-50%, -50%) scale(1);
         }
         #continue-btn:hover {
             background: #fff;
             color: #ff007f;
-            box-shadow: 0 0 50px #ff007f;
+            box-shadow: 0 0 60px #ff007f;
         }
 
         /* --- ЭТАП 4: ПОЗДРАВЛЕНИЕ --- */
@@ -347,7 +338,6 @@
 
         // 1. Открытие конверта
         function openEnvelope() {
-            // Поворачиваем крышку (теперь она не исчезнет)
             flap.style.transform = "rotateX(180deg)"; 
             
             setTimeout(() => {
